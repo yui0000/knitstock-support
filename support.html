@@ -3,29 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support - KnitStock</title>
+  <script>
+    // 端末の言語が日本語でなければ、その言語のページへ移る(?lang= がある時は移らない)
+    (function () {
+      if (/[?&]lang=/.test(location.search)) return;
+      var l = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      if (!l || /^ja(-|$)/.test(l)) return;
+      var s = /^ko(-|$)/.test(l) ? "ko" : /^zh(-|$)/.test(l) ? "zh-Hant" : "en";
+      location.replace("support-" + s + ".html" + location.hash);
+    })();
+  </script>
+  <title>サポート - KnitStock - 毛糸管理</title>
   <style>
     body { font-family: -apple-system, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 24px; color: #333; line-height: 1.7; }
     h1 { font-size: 24px; }
     h2 { font-size: 18px; margin-top: 32px; }
+    .lang { font-size: 14px; color: #888; }
+    .lang a { color: #06c; }
+    .lang [aria-current] { color: #333; font-weight: 600; }
   </style>
 </head>
 <body>
-  <h1>KnitStock サポート</h1>
+  <nav class="lang" aria-label="Language"><span aria-current="page">日本語</span> · <a href="support-en.html" lang="en" hreflang="en">English</a> · <a href="support-ko.html" lang="ko" hreflang="ko">한국어</a> · <a href="support-zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+
+  <h1>KnitStock - 毛糸管理 サポート</h1>
 
   <h2>よくある質問</h2>
 
   <p><strong>Q. 毛糸や編みメモが別のデバイスに同期されない</strong><br>
-  設定アプリでiCloudにサインインし、KnitStockのiCloud同期が有効になっているかご確認ください。</p>
+  同期されるのは、はじめて起動した時に「iCloud で同期する（推奨）」を選んだ場合です（この設定はあとから変更できません）。どのデバイスでも、設定アプリで同じ Apple ID の iCloud にサインインしているかご確認ください。同期には少し時間がかかることがあります。</p>
 
   <p><strong>Q. 登録したデータが消えた</strong><br>
-  データはデバイス内およびiCloudに保存されています。アプリを削除するとデバイス内のデータも削除されます。iCloud同期を有効にしておくことをおすすめします。</p>
+  データはデバイス内に保存され、iCloud で同期している場合は iCloud にも保存されています。アプリを削除するとデバイス内のデータも削除されます。「このデバイスのみで使う」を選んだ場合、データは iCloud に保存されません。</p>
+
+  <p><strong>Q. 無料トライアルが終わるとどうなる？</strong><br>
+  はじめて起動してから7日間は、すべての機能を無料で試せます。トライアルが終わっても、登録したデータはそのまま見られます。新しい登録・編集には購入が必要です（買い切り・サブスクなし）。</p>
 
   <p><strong>Q. 購入したのにアンロックされない</strong><br>
-  「以前の購入を復元」をタップしてください。同じ Apple ID でサインインしていれば復元できます。</p>
+  購入画面の「以前の購入を復元」をタップしてください。購入した時と同じ Apple ID でサインインしていれば復元できます。</p>
 
-  <p><strong>Q. OCRスキャンがうまく読み取れない</strong><br>
-  ラベルが明るい場所で、できるだけ正面から撮影してください。手動での修正も可能です。</p>
+  <p><strong>Q. オファーコードを持っている</strong><br>
+  購入画面、または設定の「コードを使う」をタップして、コードを入力してください。購入済みの場合、このボタンは表示されません。</p>
+
+  <p><strong>Q. 「ラベルをスキャン」でうまく読み取れない</strong><br>
+  ラベルを明るい場所で、できるだけ正面から撮影してください。読み取れなかった項目は手で入力・修正できます。</p>
+
+  <p><strong>Q. 共有のメニューに KnitStock が出てこない</strong><br>
+  共有シートのアプリの並びの右端にある「その他」から、KnitStock をオンにしてください。</p>
+
+  <p><strong>Q. 編み図を KnitReader で開きたい</strong><br>
+  編みメモの画面で「KnitReaderに連携」をタップすると、KnitReader で開けます。KnitReader のインストールと、iCloud へのサインインが必要です。</p>
 
   <h2>お問い合わせ</h2>
   <p>上記で解決しない場合は、以下のメールアドレスまでご連絡ください。</p>

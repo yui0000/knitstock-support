@@ -3,33 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - KnitStock</title>
+  <script>
+    // 端末の言語が日本語でなければ、その言語のページへ移る(?lang= がある時は移らない)
+    (function () {
+      if (/[?&]lang=/.test(location.search)) return;
+      var l = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      if (!l || /^ja(-|$)/.test(l)) return;
+      var s = /^ko(-|$)/.test(l) ? "ko" : /^zh(-|$)/.test(l) ? "zh-Hant" : "en";
+      location.replace("privacy-" + s + ".html" + location.hash);
+    })();
+  </script>
+  <title>プライバシーポリシー - KnitStock - 毛糸管理</title>
   <style>
     body { font-family: -apple-system, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 24px; color: #333; line-height: 1.7; }
     h1 { font-size: 24px; }
     h2 { font-size: 18px; margin-top: 32px; }
+    .lang { font-size: 14px; color: #888; }
+    .lang a { color: #06c; }
+    .lang [aria-current] { color: #333; font-weight: 600; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p>Last updated: November 12, 2026</p>
+  <nav class="lang" aria-label="Language"><span aria-current="page">日本語</span> · <a href="privacy-en.html" lang="en" hreflang="en">English</a> · <a href="privacy-ko.html" lang="ko" hreflang="ko">한국어</a> · <a href="privacy-zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
 
-  <h2>Information We Collect</h2>
-  <p>KnitStock does not collect any personal information. All data (yarn stock, knitting memos, images) is stored locally on your device or in your personal iCloud account, and is never transmitted to the developer or any server operated by the developer.</p>
+  <h1>プライバシーポリシー</h1>
+  <p>最終更新日: 2026年12月8日</p>
 
-  <h2>iCloud Sync</h2>
-  <p>KnitStock uses Apple's iCloud to sync data across your devices. Your data is stored in your personal iCloud account and is governed by Apple's privacy policy.</p>
+  <h2>収集する情報</h2>
+  <p>KnitStock は個人情報を収集しません。毛糸の在庫、編みメモ、写真などのデータは、デバイス内またはご本人の iCloud アカウントに保存され、開発者や開発者が運営するサーバーに送られることはありません。</p>
 
-  <h2>Sharing from Other Apps</h2>
-  <p>When you share a web page or a social media post to KnitStock, the app connects directly to that page's website to read its title, description and preview image. For YouTube and TikTok links, it also uses their official oEmbed services. Only the shared URL is sent to these sites. Their own privacy policies apply.</p>
+  <h2>カメラと写真</h2>
+  <p>カメラと写真ライブラリは、毛糸や作品の写真の登録と、ラベル・編み図の読み取りに使います。読み込むのは、ご自身で撮影・選択した写真だけです。</p>
 
-  <h2>On-device AI</h2>
-  <p>To suggest a memo title, KnitStock may use Apple Intelligence on your device. This processing happens entirely on your device, and the text is not sent to any server.</p>
+  <h2>iCloud 同期</h2>
+  <p>はじめて起動した時に iCloud での同期を選ぶと、Apple の iCloud を使って、データをご本人の iCloud アカウントに保存し、デバイスの間で同期します。KnitReader に連携した編み図も、ご本人の iCloud アカウントを通して受け渡します。iCloud のデータには Apple のプライバシーポリシーが適用されます。</p>
 
-  <h2>Third-Party Services</h2>
-  <p>KnitStock uses Apple's StoreKit for in-app purchases. Apple's privacy policy applies to any purchase transactions.</p>
+  <h2>ほかのアプリからの共有</h2>
+  <p>Web ページや SNS の投稿を KnitStock に共有すると、アプリがそのページの Web サイトに直接つないで、タイトル・説明文・プレビュー画像を読み取ります。YouTube・TikTok のリンクでは、それぞれの公式の oEmbed サービスも使います。これらのサイトに送るのは、共有された URL だけです。各サイトのプライバシーポリシーが適用されます。</p>
 
-  <h2>Contact</h2>
-  <p>If you have any questions, please contact us at: <a href="mailto:yu.yu.app.suport+knitstock@outlook.jp">yu.yu.app.suport+knitstock@outlook.jp</a></p>
+  <h2>デバイス内での処理</h2>
+  <p>ラベル・編み図の文字の読み取りは、デバイスの中で行います。編みメモのタイトルの候補を作るために、デバイス内の Apple Intelligence を使うことがあります。これらの処理はすべてデバイスの中で行われ、画像や文章がサーバーに送られることはありません。</p>
+
+  <h2>外部サービス</h2>
+  <p>KnitStock はアプリ内課金に Apple の StoreKit を使います。購入の取引には Apple のプライバシーポリシーが適用されます。</p>
+
+  <h2>お問い合わせ</h2>
+  <p>ご不明な点は、以下のメールアドレスまでお問い合わせください: <a href="mailto:yu.yu.app.suport+knitstock@outlook.jp">yu.yu.app.suport+knitstock@outlook.jp</a></p>
 </body>
 </html>
